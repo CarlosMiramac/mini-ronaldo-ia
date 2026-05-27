@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini-Ronaldo IA</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+
+            background:#0f172a;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            height:100vh;
+        }
+
+        .chat-container{
+
+            width:700px;
+            height:85vh;
+
+            background:#111827;
+
+            border-radius:25px;
+
+            display:flex;
+            flex-direction:column;
+
+            overflow:hidden;
+
+            box-shadow:0px 0px 30px rgba(0,0,0,0.5);
+        }
+
+        .header{
+
+            background:#1e293b;
+
+            padding:20px;
+
+            text-align:center;
+
+            color:white;
+
+            font-size:28px;
+            font-weight:bold;
+
+            border-bottom:1px solid #334155;
+        }
+
+        .chat-box{
+
+            flex:1;
+
+            padding:20px;
+
+            overflow-y:auto;
+
+            display:flex;
+            flex-direction:column;
+
+            gap:15px;
+        }
+
+        .message{
+
+            max-width:75%;
+
+            padding:15px;
+
+            border-radius:18px;
+
+            line-height:1.5;
+
+            animation:fadeIn 0.3s ease;
+        }
+
+        .user{
+
+            background:#2563eb;
+
+            color:white;
+
+            align-self:flex-end;
+
+            border-bottom-right-radius:5px;
+        }
+
+        .bot{
+
+            background:#374151;
+
+            color:white;
+
+            align-self:flex-start;
+
+            border-bottom-left-radius:5px;
+        }
+
+        .input-area{
+
+            padding:20px;
+
+            background:#1e293b;
+
+            display:flex;
+
+            gap:10px;
+        }
+
+        textarea{
+
+            flex:1;
+
+            resize:none;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:15px;
+
+            padding:15px;
+
+            font-size:16px;
+
+            background:#374151;
+
+            color:white;
+        }
+
+        button{
+
+            background:#2563eb;
+
+            color:white;
+
+            border:none;
+
+            padding:15px 25px;
+
+            border-radius:15px;
+
+            cursor:pointer;
+
+            font-size:16px;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            background:#1d4ed8;
+            transform:scale(1.05);
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(10px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .footer{
+
+            text-align:center;
+
+            padding:10px;
+
+            font-size:12px;
+
+            color:#94a3b8;
+
+            background:#111827;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="header">
+            Mini-Ronaldo IA 🤖
+        </div>
+
+        <div class="chat-box">
+
+            {% if request.method == 'POST' %}
+
+            <div class="message user">
+                {{ request.form['texto'] }}
+            </div>
+
+            {% endif %}
+
+            {% if resultado %}
+
+            <div class="message bot">
+                {{ resultado }}
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <form method="POST">
+
+            <div class="input-area">
+
+                <textarea 
+                name="texto"
+                placeholder="Escribe un mensaje..."
+                required></textarea>
+
+                <button type="submit">
+                    Enviar
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="footer">
+            Mini-Ronaldo IA - Creado por Carlos Miramac 🚀
+        </div>
+
+    </div>
+
+</body>
+
+</html>
